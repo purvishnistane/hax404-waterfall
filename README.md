@@ -23,17 +23,11 @@ The final broadcast is hidden in the noise of a spectrum display. Bring it into 
 node scripts/dev-server.mjs 8080        # mimics Netlify: real files 200, everything else 404.html with HTTP 404
 bash scripts/check-404.sh http://localhost:8080 /about/ /errors/
 ```
-No build step, no dependencies.
 
-## Deploy (Netlify)
-Connect the repo (or drag the folder into Netlify Drop). `netlify.toml` publishes the repo root. **Do not add a
-catch-all `/* /index.html 200` redirect.** Netlify serves `/404.html` with status 404 for unmatched paths automatically.
-Cloudflare Pages and Vercel (static) behave the same with a root `404.html`; GitHub Pages also serves `404.html` with 404.
-After deploying, run:
 ```bash
-bash scripts/check-404.sh https://YOUR-SITE.netlify.app /about/ /errors/ /favicon.svg /favicon.ico
-curl -I https://YOUR-SITE.netlify.app/this-does-not-exist     # expect 404
-curl -I https://YOUR-SITE.netlify.app/a/b/c                    # expect 404
+bash scripts/check-404.sh https://splendid-paprenjak-3838c5.netlify.app /about/ /errors/ /favicon.svg /favicon.ico
+curl -I https://splendid-paprenjak-3838c5.netlify.app/this-does-not-exist     # expect 404
+curl -I https://splendid-paprenjak-3838c5.netlify.app\a\b\c                    # expect 404
 ```
 
 ## Structure
