@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · Nothing is broadcasting here</title>
+  <meta name="description" content="Error 404: this page does not exist. Bring the hidden last message into focus, or head straight home.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#12090c">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/lost.css">
+  <script type="module" src="/assets/js/main.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <a class="home-top" href="/" data-i18n="homeTop">← Home</a>
+      <p class="station"><span class="lamp" aria-hidden="true"></span><span data-i18n="station">WKLR 404 · Night Relay</span></p>
+      <div class="langs" id="langs" role="group" aria-label="Language"></div>
+    </header>
+
+    <main class="grid">
+      <section class="lead" aria-labelledby="title">
+        <p class="rec"><span class="rec-dot" aria-hidden="true"></span>404 · <span data-i18n="onAir">Off air</span></p>
+        <p class="stamp" aria-hidden="true" data-i18n="stamp">No such address</p>
+        <h1 id="title" data-i18n="h1">Nothing is broadcasting here.</h1>
+        <p class="explain" data-i18n="explain">The page you asked for does not exist (error 404). The link may be mistyped, or the page may have moved or been removed.</p>
+        <p class="asked"><span data-i18n="asked">You asked for</span> <code id="asked-path">/</code></p>
+
+        <a class="cta" id="home" href="/"><span data-i18n="cta">Take me home</span><span class="arrow" aria-hidden="true">→</span></a>
+        <p class="cta-sub" data-i18n="ctaSub">Straight to the homepage. No tuning needed.</p>
+
+        <p class="near" id="near" hidden><span data-i18n="nearH">Maybe you meant</span> <a id="near-link" href="/" data-i18n="routeHome">Home</a></p>
+
+        <nav class="stations" aria-labelledby="stations-h">
+          <h2 id="stations-h" data-i18n="stationsH">Stations still on air</h2>
+          <ul id="station-list">
+            <li><a href="/" data-i18n="routeHome">Home</a></li>
+            <li><a href="/about/" data-i18n="routeAbout">About</a></li>
+            <li><a href="/errors/" data-i18n="routeErrors">What is an error 404?</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="receiver" id="receiver" aria-labelledby="tune-h" data-locked="false">
+        <h2 id="tune-h" data-i18n="tuneH">The last message is hidden in the noise. Adjust the controls until it sharpens.</h2>
+        <p class="help" data-i18n="tuneHelp">Move Gain and Bandwidth (drag, or use the arrow keys). The signal bar shows how close you are.</p>
+
+        <div class="scope-head">
+          <p class="scope-label"><span class="rec-dot" aria-hidden="true"></span><span data-i18n="logLabel">Spectrum monitor · 88–108 MHz</span></p>
+          <button type="button" id="freeze" aria-pressed="false" data-i18n="freeze">Freeze frame</button>
+        </div>
+        <div class="scope" id="scope">
+          <canvas id="wf" aria-hidden="true"></canvas>
+          <canvas id="bloom" class="bloom" aria-hidden="true"></canvas>
+          <div class="crt" aria-hidden="true"></div>
+          <p class="hud hud-l" aria-hidden="true"><span class="rec-dot"></span> REC</p>
+          <p class="hud hud-r" id="hud-r" aria-hidden="true"></p>
+        </div>
+        <div class="axis" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108 MHz</span></div>
+        <div id="sr" class="sr-only" role="status" aria-live="polite"></div>
+
+        <div class="meter">
+          <p class="snr"><span data-i18n="snr">Signal</span></p>
+          <p class="state" id="state" data-i18n="searching">Searching</p>
+          <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        </div>
+
+        <div class="knobs">
+          <div>
+            <div class="knob-row"><label for="gain" data-i18n="gain">Gain</label><output id="gain-out" for="gain">50</output></div>
+            <input id="gain" type="range" min="0" max="1" step="0.01" value="0.5">
+          </div>
+          <div>
+            <div class="knob-row"><label for="bw" data-i18n="bandwidth">Bandwidth</label><output id="bw-out" for="bw">50</output></div>
+            <input id="bw" type="range" min="0" max="1" step="0.01" value="0.5">
+          </div>
+        </div>
+
+        <div class="controls">
+          <button type="button" id="detune" data-i18n="detune">Detune</button>
+          <button type="button" id="sound" aria-pressed="false" data-i18n="soundOff">Sound: off</button>
+          <button type="button" id="skip" class="wide" data-i18n="skip">Show me what it says</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

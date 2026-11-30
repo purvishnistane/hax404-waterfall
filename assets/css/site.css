@@ -1,0 +1,18 @@
+/* Host site: deliberately small. Its job is to be a real place the 404 can be missing from. */
+:root { --cabinet: #12090c; --bone: #f1e6d6; --bone-dim: #bdb2a3; --ink: #ff5c61; --phosphor: #9dff7a; --line: rgba(241, 230, 214, 0.28);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cabinet); color: var(--bone); font: 1.0625rem/1.6 var(--serif); }
+a { color: var(--bone); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid var(--phosphor); outline-offset: 3px; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
+nav { display: flex; gap: 1.25rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+nav a { min-height: 44px; display: inline-flex; align-items: center; }
+nav a[aria-current="page"] { color: var(--phosphor); }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.05; margin: 2.5rem 0 1rem; }
+h2 { margin-top: 2rem; color: var(--ink); font-family: var(--mono); font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; }
+code { font-family: var(--mono); color: var(--ink); }
+.lede { font-size: 1.25rem; color: var(--bone); }
+dl { margin: 0; } dt { font-family: var(--mono); color: var(--phosphor); margin-top: 1.25rem; } dd { margin: 0.2rem 0 0; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--bone-dim); font-size: 0.9rem; }

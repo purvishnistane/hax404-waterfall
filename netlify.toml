@@ -1,0 +1,8 @@
+# Netlify config for a static site.
+# Netlify automatically serves /404.html with HTTP status 404 for unmatched paths.
+# IMPORTANT: do NOT add a catch-all redirect such as
+#   [[redirects]] from = "/*" to = "/index.html" status = 200
+# because that would make unknown routes return 200 and fail the hackathon rules.
+
+[build]
+  publish = "."
