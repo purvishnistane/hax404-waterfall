@@ -1,4 +1,4 @@
-# The Last Transmission (The Waterfall): a 404 for haX.baby 404 Hackathon (Transmission #002)
+# Novaire-found 
 
 A missing URL is the last frequency of a station that went silent. This page is its receiver.
 The final broadcast is hidden in the noise of a spectrum display. Bring it into focus and it names the URL you asked for and points the way home.
